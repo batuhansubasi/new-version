@@ -23,12 +23,12 @@ const Machines = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {content.machines.map((machine, i) => (
               <article key={i} className="bg-card rounded-xl overflow-hidden card-elevated group">
-                <div className="h-48 bg-secondary overflow-hidden">
+                <div className="h-48 bg-white overflow-hidden">
                   {machine.image ? (
                     <img
                       src={machine.image}
                       alt={machine.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />
                   ) : (

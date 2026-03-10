@@ -13,6 +13,8 @@ const Contact = () => {
     setForm({ name: "", email: "", message: "" });
   };
 
+  const mapsUrl = "https://www.google.com/maps/place/Alt%C4%B1n%C5%9Fehir,+Atlas+Sk.+No:7,+34775+%C3%9Cmraniye%2F%C4%B0stanbul/@41.0156012,29.136346,695m/data=!3m2!1e3!4b1!4m6!3m5!1s0x14cac8d2ad6f354f:0xfcbf659988d5e1a2!8m2!3d41.0156012!4d29.1389263!16s%2Fg%2F11c19wld6r?hl=tr&entry=ttu&g_ep=EgoyMDI2MDMwNS4wIKXMDSoASAFQAw%3D%3D";
+
   return (
     <Layout>
       <section className="hero-gradient py-16 md:py-20">
@@ -31,9 +33,14 @@ const Contact = () => {
               <h2 className="text-2xl font-heading font-bold text-foreground mb-6">Bize Ulaşın</h2>
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 shrink-0 rounded-full bg-secondary flex items-center justify-center text-primary">
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 shrink-0 rounded-full bg-secondary flex items-center justify-center text-primary hover:bg-accent transition-colors"
+                  >
                     <MapPin size={22} />
-                  </div>
+                  </a>
                   <div>
                     <h3 className="font-heading font-semibold text-foreground">Adres</h3>
                     <p className="text-muted-foreground text-sm mt-1">{content.contact.address}</p>
@@ -45,8 +52,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-heading font-semibold text-foreground">Telefon</h3>
-                    <p className="text-muted-foreground text-sm mt-1">{content.contact.phone1}</p>
-                    <p className="text-muted-foreground text-sm">{content.contact.phone2}</p>
+                    <a href={`tel:${content.contact.phone1.replace(/\s/g, "")}`} className="text-muted-foreground text-sm mt-1 block hover:text-primary transition-colors">{content.contact.phone1}</a>
+                    <a href={`tel:${content.contact.phone2.replace(/\s/g, "")}`} className="text-muted-foreground text-sm block hover:text-primary transition-colors">{content.contact.phone2}</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -55,7 +62,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-heading font-semibold text-foreground">E-posta</h3>
-                    <p className="text-muted-foreground text-sm mt-1">{content.contact.email}</p>
+                    <a href={`mailto:${content.contact.email}`} className="text-muted-foreground text-sm mt-1 block hover:text-primary transition-colors">{content.contact.email}</a>
                   </div>
                 </div>
               </div>
